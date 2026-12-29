@@ -1,0 +1,55 @@
+{
+  "author": "Kalleby Evangelho Mota",
+  "bin": {
+    "receita-br-core": "./dist/cli.js"
+  },
+  "bugs": {
+    "url": "https://github.com/KallebyX/receita-br-core/issues"
+  },
+  "description": "Offline builder + validator for Brazilian prescriptions as HL7 FHIR R4 resources (SNCR-ready checklist). Not compliance, not RNDS/SNCR integration. | Construtor + validador offline de prescrições brasileiras em FHIR R4, com checklist SNCR-ready. Sem claim de conformidade.",
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^5.7.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "examples",
+    "fixtures",
+    "README.md",
+    "LICENSE"
+  ],
+  "homepage": "https://github.com/KallebyX/receita-br-core#readme",
+  "keywords": [
+    "fhir",
+    "prescricao",
+    "receita",
+    "sncr",
+    "brasil",
+    "healthtech",
+    "medicationrequest"
+  ],
+  "license": "Apache-2.0",
+  "main": "./dist/index.js",
+  "name": "receita-br-core",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KallebyX/receita-br-core.git"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepublishOnly": "npm test",
+    "test": "npm run build && node --test \"test/*.test.mjs\""
+  },
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "version": "0.1.0"
+}
