@@ -25,6 +25,7 @@
     "examples",
     "fixtures",
     "README.md",
+    "SNCR.md",
     "LICENSE"
   ],
   "homepage": "https://github.com/KallebyX/receita-br-core#readme",
@@ -51,5 +52,5 @@
   },
   "type": "module",
   "types": "./dist/index.d.ts",
-  "version": "0.1.0"
+  "version": "0.2.0"
 }

@@ -95,6 +95,16 @@ Medplum example (dry-run by default, no server needed):
 `node examples/medplum.mjs` — set `MEDPLUM_BASE_URL` + `MEDPLUM_ACCESS_TOKEN`
 to POST to your own Medplum server. Never use real patient data in examples.
 
+## SNCR transition classifier / Classificador da transição SNCR
+
+`classificarReceita({ lista, meio, dataEmissao, assinatura, numeroSncr })`
+answers which prescription type applies (Notificação/RCE/RET/comum), which
+signature is required and whether SNCR numbering is mandatory, waived
+during the transition (until 2027-03-03) or not applicable — by control
+list, medium and issue date. Rules, sources and honest limits: [SNCR.md](SNCR.md).
+/ Responde tipo, assinatura exigida e numeração SNCR por lista, meio e data.
+Regras, fontes e limites: [SNCR.md](SNCR.md).
+
 ## Rules implemented / Regras implementadas
 
 | Rule / Regra | Source / Fonte | Severity |
