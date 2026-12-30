@@ -4,6 +4,16 @@ Todas as mudanças relevantes deste projeto são registradas aqui.
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e versionamento [SemVer](https://semver.org/lang/pt-BR/).
 
+## [Não lançado]
+
+### Corrigido
+
+- Script de teste compatível com Node 20: o glob entre aspas
+  (`node --test "test/*.test.mjs"`) só é expandido pelo Node 22+ e
+  quebrava o CI no Node 20. Agora `scripts/run-tests.mjs` enumera
+  `test/*.test.mjs` e invoca o runner com os arquivos explícitos,
+  sem depender de shell.
+
 ## [0.2.1] - 2026-12-30
 
 Versão de higiene; nenhuma regra normativa nova.

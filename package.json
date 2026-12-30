@@ -50,7 +50,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "prepublishOnly": "npm test",
-    "test": "npm run build && node --test \"test/*.test.mjs\""
+    "test": "npm run build && node scripts/run-tests.mjs"
   },
   "type": "module",
   "types": "./dist/index.d.ts",
