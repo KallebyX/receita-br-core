@@ -1,4 +1,6 @@
+import { dataIsoValida } from "./datas.js";
 import { cnpjValido, cpfValido, crmFormatoValido } from "./identifiers.js";
+import { SNCR_OBRIGATORIO_DESDE } from "./sncr.js";
 import type { PrescricaoInput, ProblemaValidacao, ResultadoValidacao } from "./types.js";
 
 /**
@@ -20,16 +22,13 @@ import type { PrescricaoInput, ProblemaValidacao, ResultadoValidacao } from "./t
  * geram no máximo "aviso" rotulado, nunca "erro".
  */
 
-export const SNCR_OBRIGATORIO_DESDE = "2027-03-04";
+// Reexportado por compatibilidade; a definição única vive em sncr.ts.
+export { SNCR_OBRIGATORIO_DESDE } from "./sncr.js";
 
 const FONTE_RDC = "RDC Anvisa 1.000/2025, alt. RDC 1.046/2026";
 const FONTE_ASSINATURA = "RDC Anvisa 1.000/2025 arts. 8º/11; Lei 14.063/2020";
 const FONTE_ESTRUTURAL = "estrutural da biblioteca (mínimo p/ MedicationRequest FHIR R4)";
 const FONTE_NAO_VERIFICADO = "não verificado — confirmar na norma";
-
-function dataIsoValida(valor: string): boolean {
-  return !Number.isNaN(Date.parse(valor));
-}
 
 function dia(valor: string): string {
   return valor.slice(0, 10);
@@ -64,7 +63,14 @@ export function validarPrescricao(input: PrescricaoInput): ResultadoValidacao {
   if (!input.posologia?.trim()) erro("posologia", "Posologia é obrigatória.", FONTE_ESTRUTURAL);
   if (!input.dataEmissao || !dataIsoValida(input.dataEmissao))
     erro("data-emissao", "Data de emissão ausente ou inválida (esperado ISO).", FONTE_ESTRUTURAL);
-  if (input.dataValidade && input.dataEmissao && dia(input.dataValidade) < dia(input.dataEmissao))
+  if (input.dataValidade && !dataIsoValida(input.dataValidade))
+    erro("data-validade", "Data de validade inválida ou inexistente (esperado ISO).", FONTE_ESTRUTURAL);
+  else if (
+    input.dataValidade &&
+    input.dataEmissao &&
+    dataIsoValida(input.dataEmissao) &&
+    dia(input.dataValidade) < dia(input.dataEmissao)
+  )
     erro("data-validade", "Data de validade anterior à data de emissão.", FONTE_ESTRUTURAL);
 
   // --- Organização: exigida pela biblioteca p/ receituário controlado ---
@@ -81,8 +87,11 @@ export function validarPrescricao(input: PrescricaoInput): ResultadoValidacao {
   // --- Numeração SNCR (só meio eletrônico) ---
   if (meio === "eletronico" && controlada) {
     const emissao = input.dataEmissao ? dia(input.dataEmissao) : "";
+    const emissaoValida = input.dataEmissao ? dataIsoValida(input.dataEmissao) : false;
+    // Data inválida já gera erro próprio; não julgar transição/obrigatoriedade
+    // por comparação de string com uma data que não existe.
     const exigidoAgora =
-      input.tipo === "notificacao" || (emissao !== "" && emissao >= SNCR_OBRIGATORIO_DESDE);
+      input.tipo === "notificacao" || (emissaoValida && emissao >= SNCR_OBRIGATORIO_DESDE);
     if (!input.numeroSncr?.trim()) {
       if (exigidoAgora)
         erro(
@@ -93,7 +102,7 @@ export function validarPrescricao(input: PrescricaoInput): ResultadoValidacao {
           `${FONTE_RDC}, art. 18`,
           input.tipo === "notificacao" ? undefined : SNCR_OBRIGATORIO_DESDE,
         );
-      else
+      else if (emissaoValida)
         aviso(
           "sncr-transicao",
           `Sem numeração SNCR: permitido na transição até 03/03/2027; obrigatório a partir de ${SNCR_OBRIGATORIO_DESDE}.`,
@@ -131,7 +140,7 @@ export function validarPrescricao(input: PrescricaoInput): ResultadoValidacao {
       FONTE_NAO_VERIFICADO,
       { naoVerificado: true },
     );
-  if (controlada && input.dataValidade && input.dataEmissao && dataIsoValida(input.dataValidade)) {
+  if (controlada && input.dataValidade && input.dataEmissao && dataIsoValida(input.dataValidade) && dataIsoValida(input.dataEmissao)) {
     const dias = (Date.parse(dia(input.dataValidade)) - Date.parse(dia(input.dataEmissao))) / 86_400_000;
     if (dias > 30)
       aviso(

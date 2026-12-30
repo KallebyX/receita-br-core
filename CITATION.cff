@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Se você usar este software, cite-o conforme abaixo."
+type: software
+title: "receita-br-core"
+abstract: >-
+  Construtor e validador offline, em TypeScript, de prescrições brasileiras
+  como recursos HL7 FHIR R4, com classificador da transição SNCR
+  (lista/meio/data/assinatura/numeração). Não é conformidade, certificação
+  nem homologação; não integra com SNCR ou RNDS.
+authors:
+  - family-names: "Evangelho Mota"
+    given-names: "Kalleby"
+version: "0.2.1"
+date-released: "2026-12-30"
+license: Apache-2.0
+repository-code: "https://github.com/KallebyX/receita-br-core"

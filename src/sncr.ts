@@ -1,3 +1,4 @@
+import { dataIsoValida } from "./datas.js";
 import type { ProblemaValidacao, TipoAssinatura, TipoReceita } from "./types.js";
 
 /**
@@ -75,15 +76,20 @@ export interface ClassificacaoReceita {
   fontes: string[];
 }
 
+/** Último dia da transição sem numeração SNCR p/ RCE/RET eletrônicas (art. 18). */
 export const SNCR_TRANSICAO_ATE = "2027-03-03";
-export const SNCR_OBRIGATORIO_DESDE_SNCR = "2027-03-04";
+/**
+ * Primeiro dia em que a numeração SNCR é obrigatória p/ RCE/RET eletrônicas
+ * (art. 18, redação RDC 1.046/2026). Fonte única da constante: validator e
+ * checklist importam daqui.
+ */
+export const SNCR_OBRIGATORIO_DESDE = "2027-03-04";
 
 const F_RDC = "RDC Anvisa 1.000/2025";
 const F_TRANSICAO = "RDC Anvisa 1.000/2025, art. 18 (redação RDC 1.046/2026)";
 const F_LISTAS = "Portaria SVS/MS 344/1998, Anexo I; RDC 1.000/2025, art. 3º";
 const F_RETENCAO = "RDC Anvisa 471/2021; IN Anvisa 360/2025";
 const F_ASSINATURA = "RDC Anvisa 1.000/2025, arts. 8º/11; Lei 14.063/2020";
-const F_NAO_VERIFICADO = "não verificado — confirmar na norma";
 
 const NOTIFICACAO: Partial<Record<ListaControle, string>> = {
   A1: "A", A2: "A", A3: "A", B1: "B", B2: "B2",
@@ -100,8 +106,9 @@ export function classificarReceita(input: ClassificacaoInput): ClassificacaoRece
 
   const meio = input.meio ?? "eletronico";
   const emissao = (input.dataEmissao ?? "").slice(0, 10);
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(emissao) || Number.isNaN(Date.parse(emissao)))
-    erro("data-emissao", "Data de emissão ausente ou inválida (esperado ISO yyyy-mm-dd).", "estrutural da biblioteca");
+  const emissaoValida = dataIsoValida(input.dataEmissao ?? "");
+  if (!emissaoValida)
+    erro("data-emissao", "Data de emissão ausente, inválida ou inexistente (esperado ISO yyyy-mm-dd).", "estrutural da biblioteca");
 
   // --- Tipo pelo art. 3º, IV–VI ---
   let tipo: TipoReceita | null = null;
@@ -130,7 +137,8 @@ export function classificarReceita(input: ClassificacaoInput): ClassificacaoRece
   let plataformaIntegradaExigida = false;
   if (controlada && meio === "eletronico") {
     plataformaIntegradaExigida = true;
-    numeracao = tipo === "notificacao" || emissao >= SNCR_OBRIGATORIO_DESDE_SNCR
+    // Data inválida não prova elegibilidade à transição: fail-closed.
+    numeracao = tipo === "notificacao" || !emissaoValida || emissao >= SNCR_OBRIGATORIO_DESDE
       ? "obrigatoria" : "dispensada-transicao";
   } else if (tipo === "notificacao" && meio === "papel") {
     numeracao = "papel-autoridade-sanitaria";
@@ -138,16 +146,16 @@ export function classificarReceita(input: ClassificacaoInput): ClassificacaoRece
 
   if (controlada && meio === "eletronico") {
     if (!input.numeroSncr?.trim()) {
-      if (numeracao === "obrigatoria")
+      if (numeracao === "obrigatoria" && (tipo === "notificacao" || emissaoValida))
         erro("sncr-ausente",
           tipo === "notificacao"
             ? "Notificação de Receita eletrônica exige numeração SNCR, sem exceção de transição."
-            : `RCE/RET eletrônica emitida a partir de ${SNCR_OBRIGATORIO_DESDE_SNCR} exige numeração SNCR.`,
+            : `RCE/RET eletrônica emitida a partir de ${SNCR_OBRIGATORIO_DESDE} exige numeração SNCR.`,
           tipo === "notificacao" ? `${F_RDC}, arts. 4º/7º` : F_TRANSICAO,
-          tipo === "notificacao" ? undefined : SNCR_OBRIGATORIO_DESDE_SNCR);
-      else
+          tipo === "notificacao" ? undefined : SNCR_OBRIGATORIO_DESDE);
+      else if (numeracao === "dispensada-transicao")
         aviso("sncr-transicao",
-          `Sem numeração SNCR: emissão permitida na transição até ${SNCR_TRANSICAO_ATE} e aceita na dispensação dentro da validade; obrigatória a partir de ${SNCR_OBRIGATORIO_DESDE_SNCR}.`,
+          `Sem numeração SNCR: emissão permitida na transição até ${SNCR_TRANSICAO_ATE} e aceita na dispensação dentro da validade; obrigatória a partir de ${SNCR_OBRIGATORIO_DESDE}.`,
           F_TRANSICAO);
     }
     // Assinatura declarada (arts. 8º/11). Não declarada = aviso, nunca presume.

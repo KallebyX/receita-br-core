@@ -1,9 +1,10 @@
 export { construirPrescricao, PERFIS_REFERENCIA, SISTEMAS } from "./builder.js";
-export { validarPrescricao, SNCR_OBRIGATORIO_DESDE } from "./validator.js";
+export { validarPrescricao } from "./validator.js";
 export { checklistSncr, checklistSncrTexto } from "./checklist.js";
 export {
   classificarReceita,
   classificarReceitaTexto,
+  SNCR_OBRIGATORIO_DESDE,
   SNCR_TRANSICAO_ATE,
 } from "./sncr.js";
 export type { ClassificacaoInput, ClassificacaoReceita, ListaControle, NumeracaoSncr } from "./sncr.js";

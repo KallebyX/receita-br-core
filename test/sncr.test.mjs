@@ -109,3 +109,26 @@ test("texto legível traz tipo, numeração e nota de não-conformidade", () => 
   assert.match(t, /numeracao-sncr=obrigatoria/);
   assert.match(t, /não é conformidade/);
 });
+
+// Regressão v0.2.1: data inexistente não classifica como transição.
+for (const dataEmissao of ["2027-02-30", "2027-13-01", "2027-02-29", "2027-04-31"]) {
+  test(`classificador rejeita data inexistente ${dataEmissao}`, () => {
+    const c = classificarReceita({ lista: "C1", dataEmissao, assinatura: "qualificada-icp-brasil" });
+    assert.ok(erros(c).includes("data-emissao"));
+    assert.notEqual(c.numeracao, "dispensada-transicao"); // fail-closed
+    assert.ok(!codigos(c).includes("sncr-transicao"));
+  });
+}
+
+test("classificador aceita 29/02 em ano bissexto", () => {
+  const c = classificarReceita({ lista: "C1", dataEmissao: "2028-02-29",
+    assinatura: "qualificada-icp-brasil", numeroSncr: "EXEMPLO-1" });
+  assert.deepEqual(erros(c), []);
+});
+
+test("constante SNCR única exportada no index", async () => {
+  const index = await import("../dist/index.js");
+  assert.equal(index.SNCR_OBRIGATORIO_DESDE, "2027-03-04");
+  assert.equal(index.SNCR_TRANSICAO_ATE, "2027-03-03");
+  assert.equal(index.SNCR_OBRIGATORIO_DESDE_SNCR, undefined);
+});

@@ -111,3 +111,27 @@ test("CPF inválido e validade anterior à emissão são erros", () => {
   assert.ok(r.problemas.some((x) => x.codigo === "paciente-cpf"));
   assert.ok(r.problemas.some((x) => x.codigo === "data-validade"));
 });
+
+// Regressão v0.2.1: Date.parse rolava data inexistente p/ o mês seguinte
+// (2027-02-30 -> 2027-03-02), perto da fronteira SNCR de 03/03 isso importa.
+for (const dataEmissao of ["2027-02-30", "2027-13-01", "2027-02-29", "2027-04-31",
+  "2027-00-10", "2027-01-00", "2027-02-30T10:00:00-03:00"]) {
+  test(`data de emissão inexistente ${dataEmissao} é erro`, () => {
+    const r = validarPrescricao({ ...rce, dataEmissao });
+    assert.equal(r.valido, false);
+    assert.ok(r.problemas.some((p) => p.codigo === "data-emissao" && p.severidade === "erro"));
+    // sem julgamento de transição/obrigatoriedade sobre data que não existe
+    assert.ok(!r.problemas.some((p) => p.codigo === "sncr-transicao"));
+  });
+}
+
+test("data de validade inexistente é erro", () => {
+  const r = validarPrescricao({ ...rce, dataValidade: "2027-02-30" });
+  assert.equal(r.valido, false);
+  assert.ok(r.problemas.some((p) => p.codigo === "data-validade" && p.severidade === "erro"));
+});
+
+test("29/02 em ano bissexto é aceito", () => {
+  const r = validarPrescricao({ ...rce, dataEmissao: "2028-02-29", dataValidade: "2028-03-30" });
+  assert.equal(r.valido, true, JSON.stringify(r.problemas));
+});

@@ -1,0 +1,8 @@
+# Blank issues desabilitadas de propósito: todo relato passa por um
+# template. Motivos: (1) regra normativa exige fonte primária citada —
+# formulário livre convida afirmação sem fonte; (2) os templates repetem
+# o aviso de dados sintéticos, reduzindo vazamento de dado real de
+# paciente em texto livre; (3) projeto de mantenedor único, sem suporte
+# privado — sem contact_links, sem e-mail/DM: suporte é só issue pública
+# e sem SLA (CONTRIBUTING.md). Pergunta de uso usa o template de bug.
+blank_issues_enabled: false

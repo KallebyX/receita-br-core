@@ -1,0 +1,81 @@
+name: "Regra normativa (SNCR/Anvisa/CFM)"
+description: "Propor, corrigir ou questionar uma regra derivada de norma. Exige fonte primária citada; sem fonte, vira discussão de confirmação."
+title: "[regra] "
+labels: ["regra-normativa"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Regra dura do projeto (CONTRIBUTING.md): correção de regra
+        normativa só entra com **fonte primária** — RDC, Portaria,
+        Instrução Normativa, lei ou resolução, com link oficial, trecho
+        exato e vigência. Blog, notícia, outro repositório ou resposta de
+        IA não sustentam regra. Se você ainda não tem a fonte, abra a
+        issue mesmo assim marcando o que falta confirmar: ela fica como
+        discussão até a fonte aparecer, e nenhum PR de regra deve ser
+        aberto antes disso. **Nunca cole dado real** de paciente.
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: "Tipo de pedido"
+      options:
+        - "Correção de regra existente (com fonte primária)"
+        - "Regra nova / lacuna naoVerificado (com fonte primária)"
+        - "Dúvida: não achei a fonte, preciso confirmar"
+        - "Norma nova ou alteração de norma existente"
+    validations:
+      required: true
+  - type: textarea
+    id: regra
+    attributes:
+      label: "Regra em questão"
+      description: "Qual comportamento atual (ou ausência dele) está em discussão: tipo de receituário, lista, meio, data, validade, retenção/vias, assinatura, numeração etc."
+    validations:
+      required: true
+  - type: input
+    id: fonte
+    attributes:
+      label: "Fonte primária (norma)"
+      description: "Ex.: RDC Anvisa nº 1.000/2025, art. 18. Se não achou, escreva 'não localizada' e o que já procurou."
+      placeholder: "RDC/Portaria/IN/lei nº, artigo/parágrafo"
+    validations:
+      required: true
+  - type: input
+    id: link-oficial
+    attributes:
+      label: "Link oficial da fonte"
+      description: "Diário Oficial, gov.br, Anvisa ou CFM. Link de terceiro não serve como fonte."
+      placeholder: "https://www.in.gov.br/... ou https://www.gov.br/anvisa/..."
+    validations:
+      required: true
+  - type: textarea
+    id: trecho
+    attributes:
+      label: "Trecho exato da norma"
+      description: "Copie o trecho que sustenta a regra, sem parafrasear. Se não localizou, descreva onde procurou."
+    validations:
+      required: true
+  - type: input
+    id: vigencia
+    attributes:
+      label: "Vigência"
+      description: "Desde quando vale, prazo de transição se houver, e alterações posteriores que você conferiu."
+      placeholder: "Ex.: vigente desde 2026-03-04; transição até 2027-03-03; alt. RDC 1.046/2026"
+    validations:
+      required: true
+  - type: textarea
+    id: impacto
+    attributes:
+      label: "Impacto esperado na biblioteca"
+      description: "O que mudaria: novo erro/aviso, aviso naoVerificado promovido, teste de fronteira etc. Sem claim de conformidade."
+    validations:
+      required: false
+  - type: checkboxes
+    id: confirmacoes
+    attributes:
+      label: "Confirmações"
+      options:
+        - label: "Conferi a fonte no link oficial (não só em resumo de terceiro ou IA)."
+          required: true
+        - label: "Não incluí dado real de paciente/prescritor/estabelecimento."
+          required: true

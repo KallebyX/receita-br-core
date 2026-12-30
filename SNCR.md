@@ -1,4 +1,4 @@
-# Fatia SNCR — classificador da transição (local, não publicado)
+# SNCR — classificador da transição (v0.2.1)
 
 Problema real: na transição da receita eletrônica de controlados, o balcão
 recebe papel, eletrônica sem número e eletrônica com numeração SNCR, cada
@@ -6,6 +6,11 @@ uma com procedimento distinto. Esta fatia responde de forma estrutural e
 offline: **qual o tipo de receituário, qual assinatura é exigida e se a
 numeração SNCR é obrigatória, dispensada na transição ou não aplicável** —
 por lista de controle, meio e data de emissão.
+
+Publicado desde a v0.2.0 do `receita-br-core` (npm/GitHub); a v0.2.1 é uma
+versão de higiene: rejeita data de emissão inexistente (ex.: `2027-02-30`),
+unifica a constante `SNCR_OBRIGATORIO_DESDE` e expõe o comando
+`classificar` na CLI. Histórico completo: [CHANGELOG.md](CHANGELOG.md).
 
 > Não é conformidade, homologação nem integração com SNCR/RNDS. Não obtém
 > numeração, não verifica autenticidade de assinatura/número e não
@@ -28,6 +33,14 @@ const c = classificarReceita({
 });
 console.log(classificarReceitaTexto(c));
 // tipo=rce assinatura=qualificada-icp-brasil numeracao-sncr=dispensada-transicao ...
+```
+
+CLI equivalente (exit 0 sem erros, 1 com erro de classificação, 2 uso
+inválido; `receita-br-core --help` lista todas as opções):
+
+```bash
+npx receita-br-core classificar --lista C1 --data-emissao 2027-03-03 --assinatura qualificada-icp-brasil
+npx receita-br-core classificar classificacao.json   # JSON de ClassificacaoInput
 ```
 
 ## Regras e fontes (consulta 2026-12-29)
@@ -56,4 +69,3 @@ URLs consultadas:
   número SNCR ficam fora ou como aviso `naoVerificado`.
 - CFM pode exigir mais que a Anvisa (ex.: assinatura ICP-Brasil NGS2 em
   documentos médicos eletrônicos, Res. CFM 2.299/2021): não modelado aqui.
-- Nada foi publicado: sem commit/push/release desta fatia.

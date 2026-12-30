@@ -26,7 +26,9 @@
     "fixtures",
     "README.md",
     "SNCR.md",
-    "LICENSE"
+    "LICENSE",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md"
   ],
   "homepage": "https://github.com/KallebyX/receita-br-core#readme",
   "keywords": [
@@ -52,5 +54,5 @@
   },
   "type": "module",
   "types": "./dist/index.d.ts",
-  "version": "0.2.0"
+  "version": "0.2.1"
 }

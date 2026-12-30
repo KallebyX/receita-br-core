@@ -1,4 +1,5 @@
-import { validarPrescricao, SNCR_OBRIGATORIO_DESDE } from "./validator.js";
+import { SNCR_OBRIGATORIO_DESDE } from "./sncr.js";
+import { validarPrescricao } from "./validator.js";
 import type { ChecklistSncr, ItemChecklist, PrescricaoInput } from "./types.js";
 
 /**

@@ -58,8 +58,14 @@ export interface ClassificacaoReceita {
     problemas: ProblemaValidacao[];
     fontes: string[];
 }
+/** Último dia da transição sem numeração SNCR p/ RCE/RET eletrônicas (art. 18). */
 export declare const SNCR_TRANSICAO_ATE = "2027-03-03";
-export declare const SNCR_OBRIGATORIO_DESDE_SNCR = "2027-03-04";
+/**
+ * Primeiro dia em que a numeração SNCR é obrigatória p/ RCE/RET eletrônicas
+ * (art. 18, redação RDC 1.046/2026). Fonte única da constante: validator e
+ * checklist importam daqui.
+ */
+export declare const SNCR_OBRIGATORIO_DESDE = "2027-03-04";
 export declare function classificarReceita(input: ClassificacaoInput): ClassificacaoReceita;
 /** Versão legível da classificação (texto, p/ balcão/log). */
 export declare function classificarReceitaTexto(c: ClassificacaoReceita): string;

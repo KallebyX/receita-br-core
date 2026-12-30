@@ -1,0 +1,52 @@
+name: "Bug / comportamento inesperado"
+description: "Algo na biblioteca ou na CLI se comporta diferente do documentado. Use dados sintéticos, nunca dado real de paciente."
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado pelo relato. Suporte é só por issue pública, sem SLA
+        (ver CONTRIBUTING.md). **Nunca cole dado real** de paciente,
+        prescritor ou estabelecimento — reproduza com dados sintéticos.
+        Se o problema é uma regra normativa (SNCR/Anvisa/CFM) que você
+        acredita estar errada, use o template "Regra normativa".
+  - type: textarea
+    id: o-que-aconteceu
+    attributes:
+      label: "O que aconteceu"
+      description: "O comportamento observado, com a saída/erro exatos se houver."
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: "O que você esperava"
+      description: "E onde isso está documentado (README, SNCR.md, tipos), se souber."
+    validations:
+      required: true
+  - type: textarea
+    id: reproducao
+    attributes:
+      label: "Reprodução mínima (dados sintéticos)"
+      description: "Código ou comando mínimo que reproduz. Dados inventados apenas."
+      render: typescript
+    validations:
+      required: true
+  - type: input
+    id: versoes
+    attributes:
+      label: "Versões"
+      description: "receita-br-core (npm ou commit) e Node. Ex.: receita-br-core 0.2.1, Node 22."
+      placeholder: "receita-br-core x.y.z, Node NN"
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmacoes
+    attributes:
+      label: "Confirmações"
+      options:
+        - label: "A reprodução usa somente dados sintéticos, sem dado real de paciente/prescritor/estabelecimento."
+          required: true
+        - label: "Procurei nas issues existentes e não achei duplicata."
+          required: true
