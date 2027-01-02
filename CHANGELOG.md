@@ -4,6 +4,19 @@ Todas as mudanças relevantes deste projeto são registradas aqui.
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e versionamento [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.2.0](https://github.com/KallebyX/receita-br-core/compare/v0.1.0...v0.2.0) (2027-01-02)
+
+
+### Features
+
+* SNCR prescription classifier (RDC 1.000/2025, transition to 2027-03-03) v0.2.0 ([4a8d4fa](https://github.com/KallebyX/receita-br-core/commit/4a8d4fa6bd1d86a7f2043b57dd37cfdaabd75691))
+
+
+### Bug Fixes
+
+* **sncr:** v0.2.1 — strict ISO dates, CLI classificar, community infra ([b7e3b8d](https://github.com/KallebyX/receita-br-core/commit/b7e3b8d94b4bb378ccb652e9898c2c3da770d4d4))
+* **test:** script de teste compatível com Node 20 (sem glob entre aspas) ([f01b6d6](https://github.com/KallebyX/receita-br-core/commit/f01b6d62e6cbc481f33c7d696949ed03ab7bd60e))
+
 ## [Não lançado]
 
 ### Corrigido
